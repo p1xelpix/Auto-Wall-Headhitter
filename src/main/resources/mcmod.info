@@ -1,16 +1,10 @@
 [
 {
-  "modid": "${modid}",
-  "name": "${modname}",
-  "description": "${modDescription}",
-  "version": "${version}",
-  "mcversion": "${mcversion}",
-  "url": "",
-  "updateUrl": "",
-  "authorList": ["${author}"],
-  "credits": "",
-  "logoFile": "",
-  "screenshots": [],
-  "dependencies": []
+  "modid": "wallheadhitter",
+  "name": "Wall Headhitter",
+  "description": "Wall headhitter mod locked to tunx.io.vn",
+  "version": "1.0",
+  "mcversion": "1.8.9",
+  "authorList": ["You"]
 }
 ]
