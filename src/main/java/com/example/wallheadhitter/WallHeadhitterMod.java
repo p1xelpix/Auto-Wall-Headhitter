@@ -1,14 +1,12 @@
 package com.example.wallheadhitter;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.command.CommandBase;
-import net.minecraft.command.ICommandSender;
-import net.minecraft.util.ChatComponentText;
-import net.minecraftforge.client.ClientCommandHandler;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import org.lwjgl.input.Keyboard;
 
 @Mod(modid = WallHeadhitterMod.MODID, version = WallHeadhitterMod.VERSION, clientSideOnly = true)
 public class WallHeadhitterMod {
@@ -17,38 +15,15 @@ public class WallHeadhitterMod {
 
     // Target server restriction
     public static final String ALLOWED_SERVER = "tunx.io.vn";
-    public static boolean enabled = true;
+
+    // Keybinding that shows up in Options > Controls (defaults to R, change it to whatever you want)
+    public static KeyBinding headhitterKey;
 
     @EventHandler
     public void init(FMLInitializationEvent event) {
+        headhitterKey = new KeyBinding("Wall Headhitter", Keyboard.KEY_R, "Wall Headhitter");
+        ClientRegistry.registerKeyBinding(headhitterKey);
+
         MinecraftForge.EVENT_BUS.register(new HeadhitterHandler());
-
-        // Register toggle command: /headhitter
-        ClientCommandHandler.instance.registerCommand(new CommandBase() {
-            @Override
-            public String getCommandName() {
-                return "headhitter";
-            }
-
-            @Override
-            public String getCommandUsage(ICommandSender sender) {
-                return "/headhitter";
-            }
-
-            @Override
-            public int getRequiredPermissionLevel() {
-                return 0;
-            }
-
-            @Override
-            public void processCommand(ICommandSender sender, String[] args) {
-                enabled = !enabled;
-                if (Minecraft.getMinecraft().thePlayer != null) {
-                    Minecraft.getMinecraft().thePlayer.addChatMessage(
-                        new ChatComponentText("\u00a7a[Headhitter] \u00a7fStatus: " + (enabled ? "\u00a7aON" : "\u00a7cOFF"))
-                    );
-                }
-            }
-        });
     }
 }
