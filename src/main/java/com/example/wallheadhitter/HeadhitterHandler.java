@@ -6,6 +6,7 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.BlockPos;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import org.lwjgl.input.Keyboard;
 
 public class HeadhitterHandler {
 
@@ -14,7 +15,6 @@ public class HeadhitterHandler {
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
-        if (!WallHeadhitterMod.enabled) return;
         if (mc.thePlayer == null || mc.theWorld == null) return;
 
         // 1. Strict Server Check
@@ -22,7 +22,15 @@ public class HeadhitterHandler {
             return;
         }
 
-        // 2. Headhitter Logic: Only trigger while holding forward and sprint
+        // 2. Only run while you are holding down your custom key
+        if (WallHeadhitterMod.headhitterKey == null || !WallHeadhitterMod.headhitterKey.isKeyDown()) {
+            if (!Keyboard.isKeyDown(mc.gameSettings.keyBindJump.getKeyCode())) {
+                KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), false);
+            }
+            return;
+        }
+
+        // 3. Headhitter Logic
         if (mc.gameSettings.keyBindForward.isKeyDown() && mc.thePlayer.onGround) {
             BlockPos headBlockPos = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY + 2.0, mc.thePlayer.posZ);
             boolean hasCeiling = !mc.theWorld.isAirBlock(headBlockPos);
@@ -32,7 +40,7 @@ public class HeadhitterHandler {
                 mc.thePlayer.setSprinting(true);
                 KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), true);
             } else {
-                if (!org.lwjgl.input.Keyboard.isKeyDown(mc.gameSettings.keyBindJump.getKeyCode())) {
+                if (!Keyboard.isKeyDown(mc.gameSettings.keyBindJump.getKeyCode())) {
                     KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), false);
                 }
             }
